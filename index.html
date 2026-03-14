@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokhara · March 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════ RESET & ROOT ══════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+:root {
+  --ink: #1a1714;
+  --paper: #f7f3ed;
+  --cream: #ede8df;
+  --white: #ffffff;
+  --muted: #8a8278;
+  --border: #e0d9cf;
+  --shadow: rgba(26,23,20,0.08);
+
+  --d1:#1D9E75; --d1b:#e4f5ee; --d1d:#0c5e43;
+  --d2:#2e8fd4; --d2b:#e2f0fb; --d2d:#1460a0;
+  --d3:#D85A30; --d3b:#fbece5; --d3d:#9c3d1a;
+  --d4:#7F77DD; --d4b:#eeedf8; --d4d:#4c44a8;
+  --d5:#7a7872; --d5b:#eeecе9; --d5d:#484643;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ══════════ HERO ══════════ */
+.hero {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1400&q=85');
+  background-size: cover; background-position: center 40%;
+  transform: scale(1.05);
+  transition: transform 8s ease;
+}
+.hero-bg.loaded { transform: scale(1); }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(8,20,18,0.25) 0%,
+    rgba(8,20,18,0.15) 40%,
+    rgba(8,20,18,0.75) 80%,
+    rgba(8,20,18,0.92) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 32px 40px;
+  max-width: 860px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.12); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px; padding: 5px 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 14px;
+}
+.hero-badge span { width:6px;height:6px;border-radius:50%;background:#4ef7b0;display:inline-block;animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 600; color: #fff;
+  line-height: 1.08; letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+.hero-title em { font-style: italic; color: #a8f0d2; }
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.hero-pill {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 12px; color: rgba(255,255,255,0.6);
+  font-family: 'DM Mono', monospace;
+}
+.hero-pill svg { opacity: 0.55; flex-shrink: 0; }
+.hdot { color: rgba(255,255,255,0.2); }
+
+/* ══════════ NAV TABS ══════════ */
+.app-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247,243,237,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex; gap: 0;
+}
+.nav-tab {
+  padding: 14px 18px;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted); background: none; border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer; transition: all 0.2s;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-tab:hover { color: var(--ink); }
+.nav-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+.nav-tab .badge {
+  background: var(--ink); color: var(--paper);
+  border-radius: 10px; padding: 1px 6px;
+  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+}
+
+/* ══════════ CONTAINER ══════════ */
+.container { max-width: 860px; margin: 0 auto; padding: 36px 24px 100px; }
+.tab-view { display: none; }
+.tab-view.active { display: block; }
+
+/* ══════════ ITINERARY ══════════ */
+.day-nav {
+  display: flex; gap: 6px; margin-bottom: 32px; flex-wrap: wrap;
+}
+.day-btn {
+  padding: 8px 16px; border-radius: 32px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+  color: var(--muted); cursor: pointer; transition: all 0.2s;
+  white-space: nowrap;
+}
+.day-btn:hover { border-color: var(--ink); color: var(--ink); }
+.day-btn.active {
+  border-color: var(--ac, #1D9E75);
+  color: var(--ac, #1D9E75);
+  background: var(--acb, #e4f5ee);
+  font-weight: 600;
+}
+
+/* Day place image strip */
+.place-strip {
+  display: flex; gap: 10px; margin-bottom: 28px;
+  overflow-x: auto; padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.place-strip::-webkit-scrollbar { display: none; }
+.place-card {
+  flex-shrink: 0; width: 180px; height: 110px;
+  border-radius: 12px; overflow: hidden; position: relative;
+  cursor: pointer;
+}
+.place-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.place-card:hover img { transform: scale(1.07); }
+.place-card-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px 10px 8px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.65));
+  font-size: 10px; font-weight: 600; color: #fff;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  font-family: 'DM Mono', monospace;
+}
+
+.day-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.day-num-bg {
+  font-family: 'Playfair Display', serif; font-size: 100px;
+  font-weight: 600; line-height: 0.8;
+  position: absolute; right: 0; top: -10px;
+  opacity: 0.07; user-select: none; pointer-events: none;
+}
+.day-date { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
+.day-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; max-width: 460px; line-height: 1.2; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 38px; }
+.timeline::before {
+  content: ''; position: absolute; left: 11px; top: 10px; bottom: 10px;
+  width: 1px; background: linear-gradient(to bottom, var(--ac,#1D9E75) 0%, transparent 100%);
+  opacity: 0.2;
+}
+.event { position: relative; margin-bottom: 14px; animation: fadeUp 0.3s ease both; }
+.event:nth-child(1){animation-delay:.04s}.event:nth-child(2){animation-delay:.08s}
+.event:nth-child(3){animation-delay:.12s}.event:nth-child(4){animation-delay:.16s}
+.event:nth-child(5){animation-delay:.20s}.event:nth-child(6){animation-delay:.24s}
+.event:nth-child(7){animation-delay:.28s}.event:nth-child(8){animation-delay:.32s}
+.event:nth-child(9){animation-delay:.36s}.event:nth-child(10){animation-delay:.40s}
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.event-dot {
+  position: absolute; left: -31px; top: 13px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--ac, #1D9E75);
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--ac, #1D9E75);
+  opacity: 0.65; transition: opacity 0.2s;
+}
+.event:hover .event-dot { opacity: 1; }
+.event-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 16px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.event-card:hover { box-shadow: 0 6px 24px var(--shadow); transform: translateX(3px); }
+.event-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+.event-time { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--ac,#1D9E75); font-weight: 500; padding-top: 2px; }
+.event-price { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 20px; background: var(--acb,#e4f5ee); color: var(--acd,#0c5e43); white-space: nowrap; flex-shrink: 0; }
+.event-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; line-height: 1.3; }
+.event-note { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.note-pill { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; font-family: 'DM Mono', monospace; font-size: 10px; padding: 3px 9px; border-radius: 20px; background: #fff8e1; color: #856a00; border: 1px solid #f0d070; }
+
+/* Day panel */
+.day-panel { display: none; }
+.day-panel.active { display: block; }
+
+/* ══════════ CHECKLIST ══════════ */
+.checklist-progress-bar-wrap {
+  background: var(--cream); border-radius: 20px; height: 8px; overflow: hidden; margin-bottom: 6px;
+}
+.checklist-progress-bar {
+  height: 100%; border-radius: 20px;
+  background: linear-gradient(90deg, #1D9E75, #4ef7b0);
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.checklist-progress-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 28px; }
+
+.cl-section { margin-bottom: 32px; }
+.cl-section-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0; margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.cl-section-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.cl-section-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.cl-section-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); margin-left: auto; }
+
+.cl-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 14px; border-radius: 12px;
+  background: var(--white); border: 1px solid var(--border);
+  margin-bottom: 8px; cursor: pointer;
+  transition: all 0.2s; user-select: none;
+}
+.cl-item:hover { box-shadow: 0 3px 12px var(--shadow); }
+.cl-item.done { opacity: 0.55; background: var(--cream); }
+.cl-item.done .cl-text { text-decoration: line-through; color: var(--muted); }
+
+.cl-check {
+  width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; margin-top: 1px;
+  background: var(--white);
+}
+.cl-item.done .cl-check {
+  background: var(--ink); border-color: var(--ink);
+}
+.cl-check svg { opacity: 0; transform: scale(0.5); transition: all 0.2s; }
+.cl-item.done .cl-check svg { opacity: 1; transform: scale(1); }
+
+.cl-text { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+.cl-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.cl-time-done { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); margin-top: 3px; }
+
+/* ══════════ EXPENSES ══════════ */
+.expense-summary {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+  gap: 10px; margin-bottom: 28px;
+}
+.exp-stat {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px 18px;
+}
+.exp-stat-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.exp-stat-val { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600; color: var(--ink); line-height: 1; }
+.exp-stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+/* Add expense form */
+.add-exp-toggle {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: 12px;
+  background: var(--ink); color: var(--paper);
+  border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; margin-bottom: 24px; transition: opacity 0.2s;
+}
+.add-exp-toggle:hover { opacity: 0.85; }
+
+.add-exp-form {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px; margin-bottom: 28px;
+  display: none;
+  animation: fadeUp 0.2s ease;
+}
+.add-exp-form.open { display: block; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:520px){.form-grid{grid-template-columns:1fr;}}
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full { grid-column: 1/-1; }
+.form-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.form-input, .form-select {
+  padding: 9px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--paper);
+  font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink);
+  outline: none; transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus { border-color: var(--ink); }
+.form-actions { display: flex; gap: 8px; margin-top: 16px; }
+.btn-submit {
+  flex: 1; padding: 11px; border-radius: 10px;
+  background: var(--ink); color: var(--paper);
+  border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: opacity 0.2s;
+}
+.btn-submit:hover { opacity: 0.85; }
+.btn-cancel {
+  padding: 11px 20px; border-radius: 10px;
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--border); font-family: 'DM Sans', sans-serif; font-size: 13px;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-cancel:hover { border-color: var(--ink); color: var(--ink); }
+
+/* Expense list */
+.exp-filter-row { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.exp-filter {
+  padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
+  background: transparent; font-size: 11px; font-weight: 500; color: var(--muted);
+  cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif;
+}
+.exp-filter.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.exp-day-group { margin-bottom: 24px; }
+.exp-day-label {
+  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.exp-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; background: var(--white);
+  border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px;
+  animation: fadeUp 0.2s ease;
+}
+.exp-row-cat {
+  width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.exp-row-info { flex: 1; min-width: 0; }
+.exp-row-label { font-size: 13px; font-weight: 500; color: var(--ink); }
+.exp-row-meta { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 2px; }
+.exp-row-amount { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.exp-row-paidby { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); text-align: right; margin-top: 2px; }
+.exp-delete {
+  width: 28px; height: 28px; border-radius: 8px; border: none;
+  background: transparent; color: var(--muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.exp-delete:hover { background: #fee; color: #c00; }
+
+/* Split summary */
+.split-card {
+  background: var(--ink); border-radius: 20px; padding: 28px;
+  margin-top: 36px; color: var(--paper);
+}
+.split-title { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 20px; color: #fff; }
+.split-people { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.split-person { display: flex; align-items: center; gap: 12px; }
+.split-person-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); min-width: 80px; }
+.split-bar-wrap { flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+.split-bar { height: 100%; border-radius: 10px; background: #4ef7b0; transition: width 0.5s; }
+.split-person-amt { font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.65); min-width: 90px; text-align: right; }
+.split-note { font-size: 12px; color: rgba(255,255,255,0.4); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; line-height: 1.6; }
+
+/* ══════════ COST SECTION (in itinerary) ══════════ */
+.cost-section { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--border); }
+.section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 10px; margin-bottom: 16px; }
+.cost-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.cost-card-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.cost-card-amt { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1; }
+.cost-card-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.total-bar {
+  background: var(--ink); border-radius: 16px; padding: 22px 26px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.total-label-txt { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+.total-range-txt { font-size: 12px; color: rgba(255,255,255,0.45); }
+.total-amt-txt { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 600; color: #a8f0d2; line-height: 1; }
+.total-sub-txt { font-size: 11px; color: rgba(255,255,255,0.3); text-align: right; margin-top: 3px; }
+
+/* ══════════ TOAST ══════════ */
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--ink); color: var(--paper);
+  padding: 12px 22px; border-radius: 40px;
+  font-size: 13px; font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 999; white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ══════════ LOADING STATE ══════════ */
+.loading-shimmer {
+  background: linear-gradient(90deg, var(--cream) 25%, var(--border) 50%, var(--cream) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px; height: 16px;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* ══════════ EMPTY STATE ══════════ */
+.empty-state { text-align: center; padding: 48px 24px; color: var(--muted); }
+.empty-state svg { opacity: 0.3; margin-bottom: 12px; }
+.empty-state p { font-size: 13px; }
+
+/* ══════════ RESPONSIVE ══════════ */
+@media(max-width:600px){
+  .hero { height: 420px; }
+  .hero-content { padding: 0 20px 32px; }
+  .container { padding: 24px 16px 80px; }
+  .app-nav { padding: 0 12px; overflow-x: auto; }
+  .nav-tab { padding: 12px 12px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> Live Trip · March 2026</div>
+    <h1 class="hero-title">Kathmandu <em>→</em> Pokhara<br><em>→</em> Ghandruk</h1>
+    <div class="hero-pills">
+      <div class="hero-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        March 24–28, 2026
+      </div>
+      <span class="hdot">·</span>
+      <div class="hero-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        2 people
+      </div>
+      <span class="hdot">·</span>
+      <div class="hero-pill">5 days · ₨ 15K–20K/person</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOP NAV ── -->
+<nav class="app-nav">
+  <button class="nav-tab active" onclick="switchTab('itinerary')" id="tab-itinerary">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+    Itinerary
+  </button>
+  <button class="nav-tab" onclick="switchTab('checklist')" id="tab-checklist">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    Checklist
+    <span class="badge" id="checklist-badge">0</span>
+  </button>
+  <button class="nav-tab" onclick="switchTab('expenses')" id="tab-expenses">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    Expenses
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     TAB: ITINERARY
+══════════════════════════════════════════ -->
+<div class="container">
+<div class="tab-view active" id="view-itinerary">
+
+  <div class="day-nav">
+    <button class="day-btn active" data-day="0" style="--ac:#1D9E75;--acb:#e4f5ee;" onclick="showDay(0)">Day 1 · Tue</button>
+    <button class="day-btn" data-day="1" style="--ac:#2e8fd4;--acb:#e2f0fb;" onclick="showDay(1)">Day 2 · Wed</button>
+    <button class="day-btn" data-day="2" style="--ac:#D85A30;--acb:#fbece5;" onclick="showDay(2)">Day 3 · Thu</button>
+    <button class="day-btn" data-day="3" style="--ac:#7F77DD;--acb:#eeedf8;" onclick="showDay(3)">Day 4 · Fri</button>
+    <button class="day-btn" data-day="4" style="--ac:#7a7872;--acb:#eeece9;" onclick="showDay(4)">Day 5 · Sat</button>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-panel active" id="day-0" style="--ac:#1D9E75;--acb:#e4f5ee;--acd:#0c5e43;">
+    <div class="place-strip">
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Pokhara" loading="lazy">
+        <div class="place-card-label">Pokhara Lakeside</div>
+      </div>
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&q=80" alt="Phewa Lake" loading="lazy">
+        <div class="place-card-label">Phewa Lake</div>
+      </div>
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=400&q=80" alt="Nepal road" loading="lazy">
+        <div class="place-card-label">Prithvi Highway</div>
+      </div>
+    </div>
+    <div class="day-header">
+      <div>
+        <div class="day-date" style="color:#1D9E75;">Tuesday · March 24, 2026</div>
+        <div class="day-title">Kathmandu to Pokhara</div>
+      </div>
+      <div class="day-num-bg" style="color:#1D9E75;">01</div>
+    </div>
+    <div class="timeline">
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">6:30 AM</div><span class="event-price">Rs 800–1,200</span></div><div class="event-title">Board Tourist Bus — Kathmandu</div><div class="event-note">Depart from Naya Bus Park or Kantipath. Greenline / Tourist Deluxe recommended. Book 1–2 days in advance. Journey ~7–8 hrs.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">~1:00–2:00 PM</div><span class="event-price">Rs 300–400</span></div><div class="event-title">Lunch Stop En Route</div><div class="event-note">Most tourist buses stop at Mugling or Damauli for 30–45 mins.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">4:00 PM</div><span class="event-price">Rs 600–1,200 / night</span></div><div class="event-title">Arrive Pokhara — Hotel Check-in (Lakeside)</div><div class="event-note">Lakeside (Baidam) area recommended — central to everything. Budget guesthouses Rs 600–1,200/night. Mid-range Rs 1,500–2,500.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">5:00 PM</div><span class="event-price">Rs 200–300 / bike</span></div><div class="event-title">Freshen Up + Cycle to Pame</div><div class="event-note">Rent bikes on Lakeside main road. Pame is ~4 km south. Scenic lakeside path. Return by 7:00 PM.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">7:30 PM</div><span class="event-price">Rs 300–600</span></div><div class="event-title">Dinner + Lakeside Night Market</div><div class="event-note">Stroll the night bazaar on Lakeside road. Dal bhat, pizza, momo. Busy on weekdays, lively on weekends.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">9:30 PM</div></div><div class="event-title">Return to Hotel</div><div class="event-note">Early night — big day ahead.</div></div></div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-panel" id="day-1" style="--ac:#2e8fd4;--acb:#e2f0fb;--acd:#1460a0;">
+    <div class="place-strip">
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Tal Barahi" loading="lazy">
+        <div class="place-card-label">Tal Barahi Temple</div>
+      </div>
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=400&q=80" alt="Peace Stupa" loading="lazy">
+        <div class="place-card-label">World Peace Stupa</div>
+      </div>
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=400&q=80" alt="Phewa boating" loading="lazy">
+        <div class="place-card-label">Phewa Boating</div>
+      </div>
+    </div>
+    <div class="day-header">
+      <div>
+        <div class="day-date" style="color:#2e8fd4;">Wednesday · March 25, 2026</div>
+        <div class="day-title">Boating, White Ghumba &amp; Pumdikot</div>
+      </div>
+      <div class="day-num-bg" style="color:#2e8fd4;">02</div>
+    </div>
+    <div class="timeline">
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">7:00 AM</div><span class="event-price">Rs 150–300</span></div><div class="event-title">Wake Up + Breakfast</div><div class="event-note">Hotel breakfast or nearby tea shop. Dal bhat / eggs / toast.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">8:00 AM</div><span class="event-price">Rs 200 boat + Rs 10 entry</span></div><div class="event-title">Boat to Tal Barahi Temple</div><div class="event-note">Hire a rowing boat from Lakeside Ghat. Temple on a small island in Phewa Lake. ~15 min across. Puja offerings available.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">8:45 AM</div><span class="event-price">Free hike</span></div><div class="event-title">Boat to Barahi Ghat + Hike Start</div><div class="event-note">Row to the far shore. Hike up the ridge toward White Ghumba. Steep but rewarding. Carry water.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">11:00 AM</div><span class="event-price">Free (donations welcome)</span></div><div class="event-title">Arrive White Ghumba (Tibetan Monastery)</div><div class="event-note">Panoramic Annapurna views. Quiet and serene. World Peace Stupa is a 10-min walk.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">12:00 PM</div><span class="event-price">Rs 300–500</span></div><div class="event-title">Lunch at Hilltop Restaurant</div><div class="event-note">Several small restaurants near Peace Stupa area. Dal bhat or snacks with a view.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">12:30–4:00 PM</div><span class="event-price">Rs 400 / person</span></div><div class="event-title">Pumdikot — Shiva Statue &amp; Views</div><div class="event-note">Giant Shiva statue under construction — still impressive. 360° Annapurna + Pokhara views.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">6:00 PM</div><span class="event-price">Rs 300–600</span></div><div class="event-title">Jetho Budo Bar</div><div class="event-note">Popular local bar in Lakeside. Chill vibe, cold drinks, local crowd.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">7:00–9:00 PM</div><span class="event-price">Rs 400–700</span></div><div class="event-title">Lakeside Waripari &amp; Dinner</div><div class="event-note">Walk the lake promenade. Try Moondance, Club Amsterdam, or OR2K.</div></div></div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-panel" id="day-2" style="--ac:#D85A30;--acb:#fbece5;--acd:#9c3d1a;">
+    <div class="place-strip">
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&q=80" alt="Ghandruk" loading="lazy">
+        <div class="place-card-label">Ghandruk Village</div>
+      </div>
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80" alt="Annapurna" loading="lazy">
+        <div class="place-card-label">Annapurna Range</div>
+      </div>
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1596740700017-8c4f4bc50001?w=400&q=80" alt="Waterfall" loading="lazy">
+        <div class="place-card-label">Davi's Fall</div>
+      </div>
+    </div>
+    <div class="day-header">
+      <div>
+        <div class="day-date" style="color:#D85A30;">Thursday · March 26, 2026</div>
+        <div class="day-title">Pokhara Sights + Ghandruk</div>
+      </div>
+      <div class="day-num-bg" style="color:#D85A30;">03</div>
+    </div>
+    <div class="timeline">
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">7:00 AM</div></div><div class="event-title">Wake Up — Pack for Ghandruk</div><div class="event-note">Pack essentials — 1 set of warm clothes, jacket, toiletries. Don't overload.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">9:00 AM</div><span class="event-price">Rs 100 entry</span></div><div class="event-title">Davi's Fall (Patale Chhango)</div><div class="event-note">Mysterious waterfall that disappears underground. Worth 20–30 mins.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">9:30 AM</div><span class="event-price">Rs 150 entry</span></div><div class="event-title">Mahendra Cave</div><div class="event-note">Limestone stalactite cave 5 min from Davi's Fall. 200m long tunnel. Helmet + torch provided.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">11:30 AM</div><span class="event-price">Rs 150 bus + Rs 600–800 jeep</span></div><div class="event-title">Board Local Bus to Nayapul</div><div class="event-note">From Baglung Bus Park toward Nayapul (~1.5 hrs). Then jeep/hike to Ghandruk.</div><div class="note-pill">⚠ TIMS + ACAP permit: Rs 2,000 / person</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">2:00 PM</div><span class="event-price">Rs 300–600 / night</span></div><div class="event-title">Arrive Ghandruk Village (1,940m)</div><div class="event-note">Classic Gurung village. Stone-paved lanes, traditional houses. Check into guesthouse.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">Afternoon</div><span class="event-price">Rs 100 museum</span></div><div class="event-title">Roam Ghandruk Village</div><div class="event-note">Stone alleys, Gurung Museum, Annapurna South + Machhapuchhre views. Photography heaven.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">Evening</div><span class="event-price">Rs 200–400</span></div><div class="event-title">Cultural Dance Show</div><div class="event-note">Many guesthouses arrange Gurung cultural dance evenings. Confirm upon arrival.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">Night</div><span class="event-price">Rs 500–800</span></div><div class="event-title">Bonfire with Raksi + Masu</div><div class="event-note">Raksi (local millet liquor) + grilled meat. Authentic mountain evening under the stars.</div></div></div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-panel" id="day-3" style="--ac:#7F77DD;--acb:#eeedf8;--acd:#4c44a8;">
+    <div class="place-strip">
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1486911278844-a81c5267e227?w=400&q=80" alt="Sunrise mountains" loading="lazy">
+        <div class="place-card-label">Sunrise Viewpoint</div>
+      </div>
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&q=80" alt="Kayaking" loading="lazy">
+        <div class="place-card-label">Kayaking Phewa</div>
+      </div>
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Sarangkot" loading="lazy">
+        <div class="place-card-label">Sarangkot Sunset</div>
+      </div>
+    </div>
+    <div class="day-header">
+      <div>
+        <div class="day-date" style="color:#7F77DD;">Friday · March 27, 2026</div>
+        <div class="day-title">Sunrise Hike, Kayaking &amp; Sarangkot</div>
+      </div>
+      <div class="day-num-bg" style="color:#7F77DD;">04</div>
+    </div>
+    <div class="timeline">
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">5:00 AM</div></div><div class="event-title">Wake Up for Sunrise Hike</div><div class="event-note">Hike to the viewpoint above Ghandruk (~30–45 min). Best Annapurna South, Hiunchuli &amp; Machhapuchhre views. Bring warm layer.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">6:30 AM</div></div><div class="event-title">Sunrise at Viewpoint</div><div class="event-note">Golden light on the Annapurna range at 1,940m. One of the best viewpoints in the region.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">10:30 AM</div><span class="event-price">Rs 600–800 jeep + Rs 150 bus</span></div><div class="event-title">Checkout + Descend to Nayapul</div><div class="event-note">Jeep back to Nayapul (~1 hr), then bus/taxi back to Pokhara Lakeside.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">3:10–4:10 PM</div><span class="event-price">Rs 500–700 / hr</span></div><div class="event-title">Kayaking on Phewa Lake</div><div class="event-note">Rent kayaks from Lakeside Ghat. 1-hour session on calm lake water. Lifejacket provided.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">4:30–5:30 PM</div><span class="event-price">Rs 600–800 taxi</span></div><div class="event-title">Drive to Sarangkot (Sunset)</div><div class="event-note">Sunset over Annapurna + Phewa Lake. Arrive 30 min before sunset. Iconic view.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">7:30 PM</div><span class="event-price">Rs 500–900</span></div><div class="event-title">Farewell Dinner</div><div class="event-note">Last night in Pokhara — splurge a little. Try Caffe Concerto, Lemon Tree, or a rooftop spot.</div></div></div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-panel" id="day-4" style="--ac:#7a7872;--acb:#eeece9;--acd:#484643;">
+    <div class="place-strip">
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=400&q=80" alt="Highway" loading="lazy">
+        <div class="place-card-label">Prithvi Highway</div>
+      </div>
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=400&q=80" alt="Mugling" loading="lazy">
+        <div class="place-card-label">Mugling Stop</div>
+      </div>
+      <div class="place-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Kathmandu" loading="lazy">
+        <div class="place-card-label">Back in Kathmandu</div>
+      </div>
+    </div>
+    <div class="day-header">
+      <div>
+        <div class="day-date" style="color:#7a7872;">Saturday · March 28, 2026</div>
+        <div class="day-title">Return to Kathmandu</div>
+      </div>
+      <div class="day-num-bg" style="color:#7a7872;">05</div>
+    </div>
+    <div class="timeline">
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">7:00 AM</div><span class="event-price">Rs 150–250</span></div><div class="event-title">Wake Up + Checkout</div><div class="event-note">Pack up. Hotel checkout. Grab tea/breakfast.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">8:00 AM</div><span class="event-price">Rs 800–1,200</span></div><div class="event-title">Tourist Bus — Pokhara to Kathmandu</div><div class="event-note">Depart from Tourist Bus Park. Arrives Kathmandu ~4:00–5:00 PM. Book day before.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">~1:00 PM</div><span class="event-price">Rs 300–400</span></div><div class="event-title">Lunch Stop — Mugling</div><div class="event-note">Standard bus rest stop. Fresh fish curry at Mugling is a classic.</div></div></div>
+      <div class="event"><div class="event-dot"></div><div class="event-card"><div class="event-top"><div class="event-time">4:30–5:00 PM</div></div><div class="event-title">Arrive Kathmandu 🏠</div><div class="event-note">Trip complete. Total distance ~200 km each way. What a trip.</div></div></div>
+    </div>
+  </div>
+
+  <!-- COST SUMMARY -->
+  <div class="cost-section">
+    <div class="section-label">Budget breakdown · per person</div>
+    <div class="cost-grid">
+      <div class="cost-card"><div class="cost-card-label">Transport</div><div class="cost-card-amt">₨ 4,500</div><div class="cost-card-sub">Bus + jeeps + taxi</div></div>
+      <div class="cost-card"><div class="cost-card-label">Hotel · 4 nights</div><div class="cost-card-amt">₨ 3,200</div><div class="cost-card-sub">~Rs 800 / night avg</div></div>
+      <div class="cost-card"><div class="cost-card-label">Food &amp; Drinks</div><div class="cost-card-amt">₨ 4,500</div><div class="cost-card-sub">All meals + bonfire</div></div>
+      <div class="cost-card"><div class="cost-card-label">Activities</div><div class="cost-card-amt">₨ 3,500</div><div class="cost-card-sub">Kayak, bike, boats</div></div>
+      <div class="cost-card"><div class="cost-card-label">TIMS + ACAP</div><div class="cost-card-amt">₨ 2,000</div><div class="cost-card-sub">Ghandruk trekking permit</div></div>
+      <div class="cost-card"><div class="cost-card-label">Misc / Buffer</div><div class="cost-card-amt">₨ 1,300</div><div class="cost-card-sub">Entries, tips, souvenirs</div></div>
+    </div>
+    <div class="total-bar">
+      <div>
+        <div class="total-label-txt">Estimated total per person</div>
+        <div class="total-range-txt">Budget range: Rs 15,000 – 20,000</div>
+      </div>
+      <div>
+        <div class="total-amt-txt">₨ 19,000</div>
+        <div class="total-sub-txt">comfortable mid-budget</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /view-itinerary -->
+
+<!-- ══════════════════════════════════════════
+     TAB: CHECKLIST
+══════════════════════════════════════════ -->
+<div class="tab-view" id="view-checklist">
+  <div class="checklist-progress-bar-wrap">
+    <div class="checklist-progress-bar" id="clProgress" style="width:0%"></div>
+  </div>
+  <div class="checklist-progress-label" id="clProgressLabel">Loading…</div>
+  <div id="checklistRoot"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: EXPENSES
+══════════════════════════════════════════ -->
+<div class="tab-view" id="view-expenses">
+  <div class="expense-summary">
+    <div class="exp-stat"><div class="exp-stat-label">Total Spent</div><div class="exp-stat-val" id="statTotal">₨ 0</div><div class="exp-stat-sub">all entries</div></div>
+    <div class="exp-stat"><div class="exp-stat-label">Per Person</div><div class="exp-stat-val" id="statPerPerson">₨ 0</div><div class="exp-stat-sub">2 people</div></div>
+    <div class="exp-stat"><div class="exp-stat-label">Top Category</div><div class="exp-stat-val" id="statTopCat" style="font-size:18px;">—</div><div class="exp-stat-sub" id="statTopCatAmt"></div></div>
+  </div>
+
+  <button class="add-exp-toggle" onclick="toggleExpForm()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Add Expense
+  </button>
+
+  <div class="add-exp-form" id="expForm">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Day</label>
+        <select class="form-select" id="fDay">
+          <option value="1">Day 1 · Tue Mar 24</option>
+          <option value="2">Day 2 · Wed Mar 25</option>
+          <option value="3">Day 3 · Thu Mar 26</option>
+          <option value="4">Day 4 · Fri Mar 27</option>
+          <option value="5">Day 5 · Sat Mar 28</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="fCat">
+          <option value="transport">🚌 Transport</option>
+          <option value="hotel">🏨 Hotel</option>
+          <option value="food">🍜 Food &amp; Drinks</option>
+          <option value="activity">🎯 Activity</option>
+          <option value="entry">🎟 Entry Fee</option>
+          <option value="shopping">🛍 Shopping</option>
+          <option value="misc">📦 Misc</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Description</label>
+        <input class="form-input" id="fLabel" type="text" placeholder="e.g. Greenline Bus tickets">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Amount (Rs)</label>
+        <input class="form-input" id="fAmount" type="number" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Paid By</label>
+        <select class="form-select" id="fPaidBy">
+          <option value="Person 1">Person 1</option>
+          <option value="Person 2">Person 2</option>
+          <option value="split">Split (both)</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Note (optional)</label>
+        <input class="form-input" id="fNote" type="text" placeholder="Any extra details…">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-submit" onclick="submitExpense()" id="btnSubmit">Save Expense</button>
+      <button class="btn-cancel" onclick="toggleExpForm()">Cancel</button>
+    </div>
+  </div>
+
+  <div class="exp-filter-row">
+    <button class="exp-filter active" onclick="filterExp('all', this)">All</button>
+    <button class="exp-filter" onclick="filterExp('transport', this)">🚌 Transport</button>
+    <button class="exp-filter" onclick="filterExp('hotel', this)">🏨 Hotel</button>
+    <button class="exp-filter" onclick="filterExp('food', this)">🍜 Food</button>
+    <button class="exp-filter" onclick="filterExp('activity', this)">🎯 Activity</button>
+    <button class="exp-filter" onclick="filterExp('entry', this)">🎟 Entry</button>
+    <button class="exp-filter" onclick="filterExp('shopping', this)">🛍 Shopping</button>
+    <button class="exp-filter" onclick="filterExp('misc', this)">📦 Misc</button>
+  </div>
+
+  <div id="expenseList"></div>
+
+  <div class="split-card" id="splitCard" style="display:none">
+    <div class="split-title">Split Summary</div>
+    <div class="split-people" id="splitPeople"></div>
+    <div class="split-note" id="splitNote"></div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════ CHECKLIST DATA ═══════
+const CHECKLIST = [
+  { day: 1, color: '#1D9E75', date: 'Tue · Mar 24', title: 'Day 1 — Kathmandu to Pokhara', items: [
+    { id: 'c1-1', text: 'Book Greenline / Tourist Deluxe bus tickets', sub: 'Book 1–2 days in advance from Kantipath or Naya Bus Park' },
+    { id: 'c1-2', text: 'Check in to hotel at Lakeside (Baidam)', sub: 'Budget Rs 600–1,200 / night · Confirm booking in advance' },
+    { id: 'c1-3', text: 'Rent bikes & cycle to Pame', sub: '~4 km south · Rs 200–300 / bike / hr' },
+    { id: 'c1-4', text: 'Dinner + stroll the Lakeside Night Market', sub: 'Dal bhat, pizza, momo along the lakeside road' },
+  ]},
+  { day: 2, color: '#2e8fd4', date: 'Wed · Mar 25', title: 'Day 2 — Boating, White Ghumba & Pumdikot', items: [
+    { id: 'c2-1', text: 'Hire rowing boat from Lakeside Ghat', sub: 'Rs 200 / boat · Visit Tal Barahi Temple on the island' },
+    { id: 'c2-2', text: 'Hike up to White Ghumba Monastery', sub: 'Row to Barahi Ghat then hike up · Bring water' },
+    { id: 'c2-3', text: 'Visit World Peace Stupa', sub: '~10 min walk from White Ghumba · Panoramic views' },
+    { id: 'c2-4', text: 'Hire vehicle to Pumdikot Shiva Statue', sub: 'Rs 400 / person shared · 360° Annapurna views' },
+    { id: 'c2-5', text: 'Drinks at Jetho Budo Bar', sub: 'Popular local chill spot · Rs 300–600' },
+    { id: 'c2-6', text: 'Dinner at lakeside restaurant', sub: 'Try Moondance, Club Amsterdam, or OR2K' },
+  ]},
+  { day: 3, color: '#D85A30', date: 'Thu · Mar 26', title: 'Day 3 — Pokhara Sights + Ghandruk', items: [
+    { id: 'c3-1', text: 'Pack bag for Ghandruk overnight', sub: '1 warm layer, jacket, toiletries · Keep it light' },
+    { id: 'c3-2', text: 'Visit Davi\'s Fall (Patale Chhango)', sub: 'Rs 100 entry · 20–30 min' },
+    { id: 'c3-3', text: 'Explore Mahendra Cave', sub: 'Rs 150 entry · 200m tunnel · Helmet provided' },
+    { id: 'c3-4', text: 'Get TIMS + ACAP permits', sub: 'Rs 2,000 / person — REQUIRED for Ghandruk trek' },
+    { id: 'c3-5', text: 'Board bus to Nayapul from Baglung Bus Park', sub: 'Rs 150 · Then jeep to Ghandruk Rs 600–800' },
+    { id: 'c3-6', text: 'Check in to guesthouse in Ghandruk', sub: 'Himalaya Lodge, Gurung Cottage etc. · Rs 300–600' },
+    { id: 'c3-7', text: 'Visit Gurung Museum', sub: 'Rs 100 entry · Walk the stone-paved village lanes' },
+    { id: 'c3-8', text: 'Attend cultural dance show + bonfire', sub: 'Confirm with guesthouse · Raksi + Masu' },
+  ]},
+  { day: 4, color: '#7F77DD', date: 'Fri · Mar 27', title: 'Day 4 — Sunrise Hike, Kayaking & Sarangkot', items: [
+    { id: 'c4-1', text: 'Wake up at 5:00 AM for sunrise hike', sub: '30–45 min hike up · Bring warm jacket, torch' },
+    { id: 'c4-2', text: 'Watch sunrise over Annapurna range', sub: 'Annapurna South, Hiunchuli & Machhapuchhre 🏔' },
+    { id: 'c4-3', text: 'Check out + take jeep back to Nayapul', sub: 'Rs 600–800 jeep + Rs 150 bus to Pokhara' },
+    { id: 'c4-4', text: 'Book kayak session on Phewa Lake', sub: 'Rs 500–700 / hr · Book in advance if peak season' },
+    { id: 'c4-5', text: 'Drive to Sarangkot for sunset', sub: 'Rs 600–800 taxi · Arrive 30 min before sunset' },
+    { id: 'c4-6', text: 'Farewell dinner in Pokhara', sub: 'Caffe Concerto, Lemon Tree, or a rooftop spot' },
+  ]},
+  { day: 5, color: '#7a7872', date: 'Sat · Mar 28', title: 'Day 5 — Return to Kathmandu', items: [
+    { id: 'c5-1', text: 'Hotel checkout by 7:30 AM', sub: 'Pack everything the night before' },
+    { id: 'c5-2', text: 'Board tourist bus to Kathmandu at 8:00 AM', sub: 'Depart from Tourist Bus Park · Book day before' },
+    { id: 'c5-3', text: 'Lunch stop at Mugling', sub: 'Try the fresh fish curry — it\'s a classic' },
+    { id: 'c5-4', text: 'Arrive Kathmandu safely 🏠', sub: '~200 km · Trip complete!' },
+  ]},
+];
+
+// ═══════ STATE ═══════
+let checkStates = {}; // id -> { done, done_at }
+let expenses = [];
+let activeExpFilter = 'all';
+
+// ═══════ TABS ═══════
+function switchTab(name) {
+  document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ═══════ ITINERARY DAYS ═══════
+function showDay(n) {
+  document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('.day-btn[data-day="' + n + '"]').classList.add('active');
+  document.getElementById('day-' + n).classList.add('active');
+}
+
+// ═══════ CHECKLIST RENDER ═══════
+function renderChecklist() {
+  const root = document.getElementById('checklistRoot');
+  root.innerHTML = '';
+  let total = 0, done = 0;
+
+  CHECKLIST.forEach(sec => {
+    const wrap = document.createElement('div');
+    wrap.className = 'cl-section';
+
+    const head = `<div class="cl-section-head">
+      <div class="cl-section-dot" style="background:${sec.color}"></div>
+      <div class="cl-section-title">${sec.title}</div>
+      <div class="cl-section-date">${sec.date}</div>
+    </div>`;
+    wrap.innerHTML = head;
+
+    sec.items.forEach(item => {
+      total++;
+      const state = checkStates[item.id];
+      const isDone = state && state.done;
+      if (isDone) done++;
+
+      const div = document.createElement('div');
+      div.className = 'cl-item' + (isDone ? ' done' : '');
+      div.innerHTML = `
+        <div class="cl-check">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="cl-text">${item.text}</div>
+          ${item.sub ? `<div class="cl-sub">${item.sub}</div>` : ''}
+          ${isDone && state.done_at ? `<div class="cl-time-done">✓ ${formatTime(state.done_at)}</div>` : ''}
+        </div>`;
+      div.onclick = () => toggleCheck(item.id);
+      wrap.appendChild(div);
+    });
+
+    root.appendChild(wrap);
+  });
+
+  // Update progress
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('clProgress').style.width = pct + '%';
+  document.getElementById('clProgressLabel').textContent = `${done} of ${total} tasks complete · ${pct}%`;
+  document.getElementById('checklist-badge').textContent = done;
+}
+
+async function toggleCheck(id) {
+  const cur = checkStates[id];
+  const newDone = !(cur && cur.done);
+  // Optimistic update
+  checkStates[id] = { done: newDone, done_at: newDone ? new Date().toISOString() : null };
+  renderChecklist();
+  showToast(newDone ? '✓ Marked done' : 'Marked undone');
+  // Persist
+  try {
+    await fetch('/api/checklist', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, done: newDone })
+    });
+  } catch(e) { console.warn('Checklist sync failed', e); }
+}
+
+// ═══════ EXPENSES ═══════
+const CAT_EMOJI = { transport:'🚌', hotel:'🏨', food:'🍜', activity:'🎯', entry:'🎟', shopping:'🛍', misc:'📦' };
+const CAT_COLOR = { transport:'#FFF3CD', hotel:'#D4EDFF', food:'#FFE8D4', activity:'#E8E4FF', entry:'#D4F5E8', shopping:'#FFD4E8', misc:'#E8E8E8' };
+const DAY_NAMES = {1:'Day 1 · Tue', 2:'Day 2 · Wed', 3:'Day 3 · Thu', 4:'Day 4 · Fri', 5:'Day 5 · Sat'};
+
+function renderExpenses() {
+  const list = document.getElementById('expenseList');
+  let filtered = activeExpFilter === 'all' ? expenses : expenses.filter(e => e.category === activeExpFilter);
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty-state">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p>No expenses yet.<br>Tap "Add Expense" to start tracking.</p>
+    </div>`;
+  } else {
+    // Group by day
+    const groups = {};
+    filtered.forEach(e => {
+      if (!groups[e.day]) groups[e.day] = [];
+      groups[e.day].push(e);
+    });
+
+    list.innerHTML = '';
+    Object.keys(groups).sort().forEach(day => {
+      const g = document.createElement('div');
+      g.className = 'exp-day-group';
+      const dayTotal = groups[day].reduce((s, e) => s + parseFloat(e.amount), 0);
+      g.innerHTML = `<div class="exp-day-label">${DAY_NAMES[day] || 'Day ' + day} &nbsp;·&nbsp; ₨ ${dayTotal.toLocaleString()}</div>`;
+      groups[day].forEach(exp => {
+        const row = document.createElement('div');
+        row.className = 'exp-row';
+        row.innerHTML = `
+          <div class="exp-row-cat" style="background:${CAT_COLOR[exp.category]||'#eee'}">${CAT_EMOJI[exp.category]||'📦'}</div>
+          <div class="exp-row-info">
+            <div class="exp-row-label">${exp.label}</div>
+            <div class="exp-row-meta">${exp.category}${exp.note ? ' · ' + exp.note : ''}</div>
+          </div>
+          <div>
+            <div class="exp-row-amount">₨ ${parseFloat(exp.amount).toLocaleString()}</div>
+            <div class="exp-row-paidby">by ${exp.paid_by}</div>
+          </div>
+          <button class="exp-delete" onclick="deleteExpense(${exp.id})" title="Delete">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19,6l-1,14H6L5,6"/><path d="M10,11v6M14,11v6"/></svg>
+          </button>`;
+        g.appendChild(row);
+      });
+      list.appendChild(g);
+    });
+  }
+
+  // Stats
+  const total = expenses.reduce((s, e) => s + parseFloat(e.amount), 0);
+  document.getElementById('statTotal').textContent = '₨ ' + total.toLocaleString();
+  document.getElementById('statPerPerson').textContent = '₨ ' + Math.round(total / 2).toLocaleString();
+
+  // Top category
+  const catTotals = {};
+  expenses.forEach(e => { catTotals[e.category] = (catTotals[e.category]||0) + parseFloat(e.amount); });
+  const topCat = Object.keys(catTotals).sort((a,b)=>catTotals[b]-catTotals[a])[0];
+  if (topCat) {
+    document.getElementById('statTopCat').textContent = CAT_EMOJI[topCat] + ' ' + topCat;
+    document.getElementById('statTopCatAmt').textContent = '₨ ' + catTotals[topCat].toLocaleString();
+  }
+
+  // Split
+  renderSplit(total);
+}
+
+function renderSplit(total) {
+  if (expenses.length === 0) { document.getElementById('splitCard').style.display = 'none'; return; }
+  document.getElementById('splitCard').style.display = 'block';
+
+  const paid = {};
+  expenses.forEach(e => {
+    const a = parseFloat(e.amount);
+    if (e.paid_by === 'split') {
+      paid['Person 1'] = (paid['Person 1']||0) + a/2;
+      paid['Person 2'] = (paid['Person 2']||0) + a/2;
+    } else {
+      paid[e.paid_by] = (paid[e.paid_by]||0) + a;
+    }
+  });
+
+  const maxPaid = Math.max(...Object.values(paid), 1);
+  const p1 = paid['Person 1'] || 0;
+  const p2 = paid['Person 2'] || 0;
+  const each = total / 2;
+
+  let splitHtml = '';
+  ['Person 1', 'Person 2'].forEach(p => {
+    const amt = paid[p] || 0;
+    const pct = Math.round((amt / maxPaid) * 100);
+    splitHtml += `<div class="split-person">
+      <div class="split-person-name">${p}</div>
+      <div class="split-bar-wrap"><div class="split-bar" style="width:${pct}%"></div></div>
+      <div class="split-person-amt">Paid ₨ ${Math.round(amt).toLocaleString()}</div>
+    </div>`;
+  });
+  document.getElementById('splitPeople').innerHTML = splitHtml;
+
+  const diff = Math.abs(p1 - p2) / 2;
+  let note = `Total: ₨ ${Math.round(total).toLocaleString()} · Each owes ₨ ${Math.round(each).toLocaleString()}`;
+  if (diff > 1) {
+    const owes = p1 > p2 ? 'Person 2' : 'Person 1';
+    const owed = p1 > p2 ? 'Person 1' : 'Person 2';
+    note += `\n${owes} should pay ${owed} → ₨ ${Math.round(diff).toLocaleString()} to settle up.`;
+  } else {
+    note += '\nAll settled up! ✓';
+  }
+  document.getElementById('splitNote').innerHTML = note.replace('\n', '<br>');
+}
+
+function filterExp(cat, btn) {
+  activeExpFilter = cat;
+  document.querySelectorAll('.exp-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderExpenses();
+}
+
+function toggleExpForm() {
+  const f = document.getElementById('expForm');
+  f.classList.toggle('open');
+}
+
+async function submitExpense() {
+  const day = parseInt(document.getElementById('fDay').value);
+  const category = document.getElementById('fCat').value;
+  const label = document.getElementById('fLabel').value.trim();
+  const amount = parseFloat(document.getElementById('fAmount').value);
+  const paid_by = document.getElementById('fPaidBy').value;
+  const note = document.getElementById('fNote').value.trim();
+
+  if (!label || !amount || isNaN(amount)) { showToast('⚠ Fill in description and amount'); return; }
+
+  const btn = document.getElementById('btnSubmit');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/expenses', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ day, category, label, amount, paid_by, note })
+    });
+    if (!res.ok) throw new Error('Failed');
+    const row = await res.json();
+    expenses.push(row);
+    renderExpenses();
+    // Reset form
+    document.getElementById('fLabel').value = '';
+    document.getElementById('fAmount').value = '';
+    document.getElementById('fNote').value = '';
+    document.getElementById('expForm').classList.remove('open');
+    showToast('✓ Expense saved');
+  } catch(e) {
+    showToast('⚠ Could not save — check DB connection');
+  }
+  btn.textContent = 'Save Expense'; btn.disabled = false;
+}
+
+async function deleteExpense(id) {
+  if (!confirm('Delete this expense?')) return;
+  try {
+    await fetch('/api/expenses?id=' + id, { method: 'DELETE' });
+    expenses = expenses.filter(e => e.id !== id);
+    renderExpenses();
+    showToast('Deleted');
+  } catch(e) { showToast('⚠ Delete failed'); }
+}
+
+// ═══════ TOAST ═══════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ═══════ UTILS ═══════
+function formatTime(iso) {
+  try {
+    return new Date(iso).toLocaleString('en-NP', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
+  } catch { return ''; }
+}
+
+// ═══════ INIT ═══════
+async function init() {
+  // Hero image load animation
+  setTimeout(() => document.getElementById('heroBg').classList.add('loaded'), 100);
+
+  // Load checklist states from DB
+  try {
+    const r = await fetch('/api/checklist');
+    if (r.ok) { checkStates = await r.json(); }
+  } catch(e) { /* offline - still render from localStorage fallback */ }
+
+  // Load expenses from DB
+  try {
+    const r = await fetch('/api/expenses');
+    if (r.ok) { expenses = await r.json(); }
+  } catch(e) {}
+
+  renderChecklist();
+  renderExpenses();
+}
+
+init();
+</script>
+</body>
+</html>

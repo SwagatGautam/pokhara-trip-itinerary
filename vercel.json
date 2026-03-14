@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/expenses",  "destination": "/api/expenses.js" },
+    { "source": "/api/checklist", "destination": "/api/checklist.js" },
+    { "source": "/(.*)",          "destination": "/index.html" }
+  ]
+}
