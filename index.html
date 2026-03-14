@@ -23,7 +23,7 @@ html { scroll-behavior: smooth; }
   --d2:#2e8fd4; --d2b:#e2f0fb; --d2d:#1460a0;
   --d3:#D85A30; --d3b:#fbece5; --d3d:#9c3d1a;
   --d4:#7F77DD; --d4b:#eeedf8; --d4d:#4c44a8;
-  --d5:#7a7872; --d5b:#eeecе9; --d5d:#484643;
+  --d5:#7a7872; --d5b:#eeece9; --d5d:#484643;
 }
 
 body {
@@ -379,11 +379,13 @@ body {
 .split-title { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 20px; color: #fff; }
 .split-people { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
 .split-person { display: flex; align-items: center; gap: 12px; }
-.split-person-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); min-width: 80px; }
+.split-person-name { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.85); min-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .split-bar-wrap { flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
 .split-bar { height: 100%; border-radius: 10px; background: #4ef7b0; transition: width 0.5s; }
-.split-person-amt { font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.65); min-width: 90px; text-align: right; }
-.split-note { font-size: 12px; color: rgba(255,255,255,0.4); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; line-height: 1.6; }
+.split-person-amt { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.65); min-width: 110px; text-align: right; }
+.split-note { font-size: 12px; color: rgba(255,255,255,0.4); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; line-height: 1.8; }
+.settle-line { color: rgba(255,255,255,0.6); font-size: 11.5px; }
+.settle-line.green { color: #4ef7b0; }
 
 /* ══════════ COST SECTION (in itinerary) ══════════ */
 .cost-section { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--border); }
@@ -414,15 +416,6 @@ body {
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 
-/* ══════════ LOADING STATE ══════════ */
-.loading-shimmer {
-  background: linear-gradient(90deg, var(--cream) 25%, var(--border) 50%, var(--cream) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-  border-radius: 8px; height: 16px;
-}
-@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
-
 /* ══════════ EMPTY STATE ══════════ */
 .empty-state { text-align: center; padding: 48px 24px; color: var(--muted); }
 .empty-state svg { opacity: 0.3; margin-bottom: 12px; }
@@ -435,6 +428,8 @@ body {
   .container { padding: 24px 16px 80px; }
   .app-nav { padding: 0 12px; overflow-x: auto; }
   .nav-tab { padding: 12px 12px; font-size: 12px; }
+  .split-person-name { min-width: 90px; font-size: 11px; }
+  .split-person-amt { min-width: 90px; font-size: 10px; }
 }
 </style>
 </head>
@@ -455,7 +450,7 @@ body {
       <span class="hdot">·</span>
       <div class="hero-pill">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        2 people
+        5 people
       </div>
       <span class="hdot">·</span>
       <div class="hero-pill">5 days · ₨ 15K–20K/person</div>
@@ -703,7 +698,7 @@ body {
 <div class="tab-view" id="view-expenses">
   <div class="expense-summary">
     <div class="exp-stat"><div class="exp-stat-label">Total Spent</div><div class="exp-stat-val" id="statTotal">₨ 0</div><div class="exp-stat-sub">all entries</div></div>
-    <div class="exp-stat"><div class="exp-stat-label">Per Person</div><div class="exp-stat-val" id="statPerPerson">₨ 0</div><div class="exp-stat-sub">2 people</div></div>
+    <div class="exp-stat"><div class="exp-stat-label">Per Person</div><div class="exp-stat-val" id="statPerPerson">₨ 0</div><div class="exp-stat-sub">5 people</div></div>
     <div class="exp-stat"><div class="exp-stat-label">Top Category</div><div class="exp-stat-val" id="statTopCat" style="font-size:18px;">—</div><div class="exp-stat-sub" id="statTopCatAmt"></div></div>
   </div>
 
@@ -747,9 +742,12 @@ body {
       <div class="form-group">
         <label class="form-label">Paid By</label>
         <select class="form-select" id="fPaidBy">
-          <option value="Person 1">Person 1</option>
-          <option value="Person 2">Person 2</option>
-          <option value="split">Split (both)</option>
+          <option value="Swagat Gautam">Swagat Gautam</option>
+          <option value="Rishan Chhunju">Rishan Chhunju</option>
+          <option value="Ashish Pradhan">Ashish Pradhan</option>
+          <option value="Jasmine Adhikari">Jasmine Adhikari</option>
+          <option value="Shreyash Ghale">Shreyash Ghale</option>
+          <option value="split">Split (all 5)</option>
         </select>
       </div>
       <div class="form-group full">
@@ -789,6 +787,16 @@ body {
 <div class="toast" id="toast"></div>
 
 <script>
+// ═══════ PEOPLE ═══════
+const PEOPLE = [
+  'Swagat Gautam',
+  'Rishan Chhunju',
+  'Ashish Pradhan',
+  'Jasmine Adhikari',
+  'Shreyash Ghale'
+];
+const NUM_PEOPLE = PEOPLE.length;
+
 // ═══════ CHECKLIST DATA ═══════
 const CHECKLIST = [
   { day: 1, color: '#1D9E75', date: 'Tue · Mar 24', title: 'Day 1 — Kathmandu to Pokhara', items: [
@@ -807,7 +815,7 @@ const CHECKLIST = [
   ]},
   { day: 3, color: '#D85A30', date: 'Thu · Mar 26', title: 'Day 3 — Pokhara Sights + Ghandruk', items: [
     { id: 'c3-1', text: 'Pack bag for Ghandruk overnight', sub: '1 warm layer, jacket, toiletries · Keep it light' },
-    { id: 'c3-2', text: 'Visit Davi\'s Fall (Patale Chhango)', sub: 'Rs 100 entry · 20–30 min' },
+    { id: 'c3-2', text: "Visit Davi's Fall (Patale Chhango)", sub: 'Rs 100 entry · 20–30 min' },
     { id: 'c3-3', text: 'Explore Mahendra Cave', sub: 'Rs 150 entry · 200m tunnel · Helmet provided' },
     { id: 'c3-4', text: 'Get TIMS + ACAP permits', sub: 'Rs 2,000 / person — REQUIRED for Ghandruk trek' },
     { id: 'c3-5', text: 'Board bus to Nayapul from Baglung Bus Park', sub: 'Rs 150 · Then jeep to Ghandruk Rs 600–800' },
@@ -826,13 +834,13 @@ const CHECKLIST = [
   { day: 5, color: '#7a7872', date: 'Sat · Mar 28', title: 'Day 5 — Return to Kathmandu', items: [
     { id: 'c5-1', text: 'Hotel checkout by 7:30 AM', sub: 'Pack everything the night before' },
     { id: 'c5-2', text: 'Board tourist bus to Kathmandu at 8:00 AM', sub: 'Depart from Tourist Bus Park · Book day before' },
-    { id: 'c5-3', text: 'Lunch stop at Mugling', sub: 'Try the fresh fish curry — it\'s a classic' },
+    { id: 'c5-3', text: 'Lunch stop at Mugling', sub: "Try the fresh fish curry — it's a classic" },
     { id: 'c5-4', text: 'Arrive Kathmandu safely 🏠', sub: '~200 km · Trip complete!' },
   ]},
 ];
 
 // ═══════ STATE ═══════
-let checkStates = {}; // id -> { done, done_at }
+let checkStates = {};
 let expenses = [];
 let activeExpFilter = 'all';
 
@@ -893,7 +901,6 @@ function renderChecklist() {
     root.appendChild(wrap);
   });
 
-  // Update progress
   const pct = total ? Math.round((done / total) * 100) : 0;
   document.getElementById('clProgress').style.width = pct + '%';
   document.getElementById('clProgressLabel').textContent = `${done} of ${total} tasks complete · ${pct}%`;
@@ -903,11 +910,9 @@ function renderChecklist() {
 async function toggleCheck(id) {
   const cur = checkStates[id];
   const newDone = !(cur && cur.done);
-  // Optimistic update
   checkStates[id] = { done: newDone, done_at: newDone ? new Date().toISOString() : null };
   renderChecklist();
   showToast(newDone ? '✓ Marked done' : 'Marked undone');
-  // Persist
   try {
     await fetch('/api/checklist', {
       method: 'PATCH',
@@ -932,7 +937,6 @@ function renderExpenses() {
       <p>No expenses yet.<br>Tap "Add Expense" to start tracking.</p>
     </div>`;
   } else {
-    // Group by day
     const groups = {};
     filtered.forEach(e => {
       if (!groups[e.day]) groups[e.day] = [];
@@ -970,7 +974,7 @@ function renderExpenses() {
   // Stats
   const total = expenses.reduce((s, e) => s + parseFloat(e.amount), 0);
   document.getElementById('statTotal').textContent = '₨ ' + total.toLocaleString();
-  document.getElementById('statPerPerson').textContent = '₨ ' + Math.round(total / 2).toLocaleString();
+  document.getElementById('statPerPerson').textContent = '₨ ' + Math.round(total / NUM_PEOPLE).toLocaleString();
 
   // Top category
   const catTotals = {};
@@ -981,7 +985,6 @@ function renderExpenses() {
     document.getElementById('statTopCatAmt').textContent = '₨ ' + catTotals[topCat].toLocaleString();
   }
 
-  // Split
   renderSplit(total);
 }
 
@@ -989,44 +992,78 @@ function renderSplit(total) {
   if (expenses.length === 0) { document.getElementById('splitCard').style.display = 'none'; return; }
   document.getElementById('splitCard').style.display = 'block';
 
+  // Calculate how much each person has paid
   const paid = {};
+  PEOPLE.forEach(p => { paid[p] = 0; });
+
   expenses.forEach(e => {
     const a = parseFloat(e.amount);
     if (e.paid_by === 'split') {
-      paid['Person 1'] = (paid['Person 1']||0) + a/2;
-      paid['Person 2'] = (paid['Person 2']||0) + a/2;
+      // Split evenly among all 5
+      PEOPLE.forEach(p => { paid[p] += a / NUM_PEOPLE; });
     } else {
-      paid[e.paid_by] = (paid[e.paid_by]||0) + a;
+      paid[e.paid_by] = (paid[e.paid_by] || 0) + a;
     }
   });
 
+  const fairShare = total / NUM_PEOPLE;
   const maxPaid = Math.max(...Object.values(paid), 1);
-  const p1 = paid['Person 1'] || 0;
-  const p2 = paid['Person 2'] || 0;
-  const each = total / 2;
 
   let splitHtml = '';
-  ['Person 1', 'Person 2'].forEach(p => {
+  PEOPLE.forEach(p => {
     const amt = paid[p] || 0;
     const pct = Math.round((amt / maxPaid) * 100);
+    const balance = amt - fairShare;
+    const balanceStr = balance >= 0
+      ? `+₨ ${Math.round(balance).toLocaleString()}`
+      : `−₨ ${Math.round(Math.abs(balance)).toLocaleString()}`;
+    const balanceColor = balance >= 0 ? 'color:#4ef7b0' : 'color:#ff9999';
     splitHtml += `<div class="split-person">
       <div class="split-person-name">${p}</div>
       <div class="split-bar-wrap"><div class="split-bar" style="width:${pct}%"></div></div>
-      <div class="split-person-amt">Paid ₨ ${Math.round(amt).toLocaleString()}</div>
+      <div class="split-person-amt">
+        ₨ ${Math.round(amt).toLocaleString()}
+        <span style="font-size:9px;${balanceColor};display:block">${balanceStr}</span>
+      </div>
     </div>`;
   });
   document.getElementById('splitPeople').innerHTML = splitHtml;
 
-  const diff = Math.abs(p1 - p2) / 2;
-  let note = `Total: ₨ ${Math.round(total).toLocaleString()} · Each owes ₨ ${Math.round(each).toLocaleString()}`;
-  if (diff > 1) {
-    const owes = p1 > p2 ? 'Person 2' : 'Person 1';
-    const owed = p1 > p2 ? 'Person 1' : 'Person 2';
-    note += `\n${owes} should pay ${owed} → ₨ ${Math.round(diff).toLocaleString()} to settle up.`;
-  } else {
-    note += '\nAll settled up! ✓';
+  // Settle-up instructions using a simple algorithm
+  // net[person] = paid[person] - fairShare (positive = overpaid, negative = underpaid)
+  const net = {};
+  PEOPLE.forEach(p => { net[p] = Math.round((paid[p] || 0) - fairShare); });
+
+  // Generate settle-up transactions
+  const creditors = PEOPLE.filter(p => net[p] > 0).map(p => ({ name: p, amt: net[p] })).sort((a,b) => b.amt - a.amt);
+  const debtors = PEOPLE.filter(p => net[p] < 0).map(p => ({ name: p, amt: -net[p] })).sort((a,b) => b.amt - a.amt);
+
+  const transactions = [];
+  let ci = 0, di = 0;
+  const cred = creditors.map(c => ({ ...c }));
+  const debt = debtors.map(d => ({ ...d }));
+
+  while (ci < cred.length && di < debt.length) {
+    const settle = Math.min(cred[ci].amt, debt[di].amt);
+    if (settle > 5) { // ignore tiny rounding differences
+      transactions.push(`${debt[di].name} → ${cred[ci].name}: ₨ ${settle.toLocaleString()}`);
+    }
+    cred[ci].amt -= settle;
+    debt[di].amt -= settle;
+    if (cred[ci].amt <= 5) ci++;
+    if (debt[di].amt <= 5) di++;
   }
-  document.getElementById('splitNote').innerHTML = note.replace('\n', '<br>');
+
+  let noteHtml = `<span style="color:rgba(255,255,255,0.5)">Total: ₨ ${Math.round(total).toLocaleString()} &nbsp;·&nbsp; Each owes ₨ ${Math.round(fairShare).toLocaleString()}</span><br><br>`;
+  if (transactions.length === 0) {
+    noteHtml += `<span class="settle-line green">✓ All settled up!</span>`;
+  } else {
+    noteHtml += `<span style="color:rgba(255,255,255,0.4);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;">Settle Up</span><br>`;
+    transactions.forEach(t => {
+      noteHtml += `<span class="settle-line">💸 ${t}</span><br>`;
+    });
+  }
+  document.getElementById('splitNote').innerHTML = noteHtml;
 }
 
 function filterExp(cat, btn) {
@@ -1064,7 +1101,6 @@ async function submitExpense() {
     const row = await res.json();
     expenses.push(row);
     renderExpenses();
-    // Reset form
     document.getElementById('fLabel').value = '';
     document.getElementById('fAmount').value = '';
     document.getElementById('fNote').value = '';
@@ -1105,16 +1141,13 @@ function formatTime(iso) {
 
 // ═══════ INIT ═══════
 async function init() {
-  // Hero image load animation
   setTimeout(() => document.getElementById('heroBg').classList.add('loaded'), 100);
 
-  // Load checklist states from DB
   try {
     const r = await fetch('/api/checklist');
     if (r.ok) { checkStates = await r.json(); }
-  } catch(e) { /* offline - still render from localStorage fallback */ }
+  } catch(e) {}
 
-  // Load expenses from DB
   try {
     const r = await fetch('/api/expenses');
     if (r.ok) { expenses = await r.json(); }
